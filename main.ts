@@ -7,10 +7,10 @@ const recipe = `Midnight Brown-Butter Peanut-Miso Toast
 
 1. Melt butter in a small pan on medium heat, swirling until amber and nutty, ~2 minutes. Off heat, stir in peanut butter and miso until glossy.
 2. Toast sourdough until deep golden and crisp, ~3 minutes.
-3. Spoon sauce over hot toast to pool in every crevice.
+3. Spoon sauce over hot toast into every crisp crag.
 4. Drizzle honey in a thin zigzag.
 
-Eat at once: toasty brown butter, rich peanut, salty miso hum, honey shine - five minutes, one small pan.
+Eat at once: brown butter, deep roasted peanut, salty miso hum, radiant honey shine - five minutes, one pan.
 `;
 
 const outPath = "/output/entry.txt";
