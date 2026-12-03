@@ -1,14 +1,31 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const recipe = `Midnight Miso Frico Toast
+const ENTRY = `Midnight Cheese-Skirt Miso Toast
 1 thick sourdough slice
 1/3 cup sharp cheddar, grated
 1 tsp white miso
 1 tsp honey
-Pinch chili flakes
+1 tsp chili crisp
 
-Fork-mash miso into cheddar until clumpy. Heap it edge to edge on the bread, lay cheese-side down in a dry skillet over medium-low heat, cover, and cook 3 minutes until it melts into a lacy golden frico. Flip once; crisp the bread in the cheese fat 1 minute. Zigzag honey over the bubbling crust, dust with chili. Eat standing at the counter while it crackles: shattering cheese, salty miso hum, spicy honey shine. Five minutes, one pan, total midnight bliss.
-`;
+Fork-mash miso into cheddar. Scatter it in a cold pan wider than the bread; press the slice onto it, cheese spilling past every edge. Medium-low, lid on, 3 minutes, untouched, until the skirt fries lacy, deep-golden, and the middle turns to lava. Slide out; rest 30 seconds. Zigzag honey over the skirt, spoon chili crisp on top, oil and all. Eat standing at the counter, crackling: shattering lace, molten center, miso hum, chili crunch. Five minutes, one pan.`;
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", recipe, "utf8");
+const targets: string[] = ["/output/entry.txt", "./output/entry.txt", "./entry.txt"];
+
+let written = false;
+for (const target of targets) {
+  try {
+    const slash = target.lastIndexOf("/");
+    if (slash > 0) {
+      mkdirSync(target.slice(0, slash), { recursive: true });
+    }
+    writeFileSync(target, ENTRY, "utf8");
+    written = true;
+    break;
+  } catch {
+    continue;
+  }
+}
+
+if (!written) {
+  throw new Error("entry.txt could not be written to any fallback path");
+}
